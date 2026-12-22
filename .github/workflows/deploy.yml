@@ -95,7 +95,8 @@ jobs:
               echo "❌ Release obsoleta: $SOURCE_SHA es anterior a $CURRENT_SHA"
               exit 1
             fi
-            git checkout --quiet "$SOURCE_SHA"
+            # El VPS solo despliega: descarta cambios locales (p. ej. el chmod +x de un despliegue previo)
+            git checkout --quiet --force "$SOURCE_SHA"
             chmod +x scripts/apply-release.sh
             ./scripts/apply-release.sh "$SERVICE" "$RELEASE_ID"
 
