@@ -104,7 +104,6 @@ abstract class SlimAppTestCase extends TestCase
         $app = AppFactory::create();
         // Slim\App<TContainerInterface> es invariante: PHPStan no unifica dos instancias
         // de App<ContainerInterface|null> aunque sean el mismo tipo.
-        // @phpstan-ignore assign.propertyType
         $this->app = $app;
         $this->app->addRoutingMiddleware();
         $this->app->addErrorMiddleware(false, true, true);

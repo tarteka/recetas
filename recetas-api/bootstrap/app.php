@@ -66,7 +66,6 @@ $registrarRutas = require __DIR__ . '/../routes/api.php';
 $registrarRutas(
     // Slim\App<TContainerInterface> es invariante: PHPStan no unifica dos instancias
     // de App<ContainerInterface|null> aunque sean el mismo tipo.
-    // @phpstan-ignore argument.type
     $app,
     $recetaController,
     $taxonomiaController,
